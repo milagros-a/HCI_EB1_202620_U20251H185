@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BETPLAY ARENA - Detalle de Apuesta (Novato)</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="mobile-shell">
+    
+    <!-- 1. BARRA AZUL CON SELECTOR "VER COMO" -->
+    <header class="top-bar">
+      <div class="top-header-row">
+        <div class="brand-logo">BETPLAY <span>ARENA</span></div>
+        <span style="font-size: 0.85rem; font-weight: 700;">Modo Guiado</span>
+      </div>
+      <div class="role-switcher">
+        <label>Ver como:</label>
+        <div class="role-links">
+          <a href="index.html">Experto</a>
+          <a href="detalle.html" class="active">Novato</a>
+          <a href="recomen.html">Tecnológico</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+
+      <!-- 2. BUSCADOR "✨ IA – GLOSARIO" -->
+      <section class="ai-box" id="glosario">
+        <div class="section-title">
+          <span>Glosario Fácil</span>
+          <span class="ai-badge">✨ IA</span>
+        </div>
+        <p style="font-size: 0.92rem; color: var(--text-muted);">
+          Escribe una palabra que no entiendas (ej: <strong>cuota</strong>, <strong>cash back</strong>, <strong>hándicap</strong>):
+        </p>
+        <div class="input-group">
+          <input 
+            type="text" 
+            id="glossaryInput" 
+            class="input-field" 
+            placeholder="Escribe aquí: cuota"
+            oninput="buscarTerminoIA()"
+          />
+        </div>
+        <div class="glossary-result" id="glossaryOutput">
+          <strong>💡 Significado de "Cuota":</strong> Es el número por el cual se multiplica tu dinero si ganas. Por ejemplo, si apuestas $10.000 a una cuota de 2.00, recibirás $20.000 en total.
+        </div>
+      </section>
+
+      <!-- 3. DETALLE DE LA APUESTA EN VIVO (ALTO CONTRASTE) -->
+      <section class="card">
+        <div class="card-header">
+          <span>APUESTA EN VIVO</span>
+          <span class="status-pill">🟢 En juego (Min 64')</span>
+        </div>
+
+        <div class="match-teams">Colombia vs. Argentina</div>
+
+        <div style="font-size: 1rem; line-height: 1.6; border-top: 1px solid var(--border-color); padding-top: 8px;">
+          <div><strong>Selecciones activas:</strong> <span id="selCount">1</span> selección</div>
+          <div><strong>Cuota total:</strong> <span id="totalOdds">2.10</span></div>
+          <div><strong>Monto apostado:</strong> $<span id="betAmount">20.000</span></div>
+          <div style="color: var(--navy-primary); font-size: 1.1rem; margin-top: 4px;">
+            <strong>Ganancia posible:</strong> $<span id="potentialWin">42.000</span>
+          </div>
+        </div>
+
+        <!-- Botones grandes y de alto contraste para agregar o quitar selecciones -->
+        <div class="big-controls">
+          <button class="btn-contrast" onclick="cambiarSeleccion(1)">➕ Agregar selección</button>
+          <button class="btn-contrast" onclick="cambiarSeleccion(-1)">➖ Quitar selección</button>
+        </div>
+
+        <!-- 4. OPCIÓN "CASH BACK" -->
+        <div style="border-top: 1.5px dashed var(--navy-primary); padding-top: 12px; margin-top: 4px;">
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 8px;">
+            ¿Quieres asegurar dinero antes de que termine el partido? Retira una parte ahora:
+          </p>
+          <div class="confirmation-banner" id="cashbackBanner" style="margin-bottom: 8px;">
+            💰 ¡Cash back aplicado! Has recuperado $<span id="cashbackAmount">28.500</span> en tu saldo.
+          </div>
+          <button class="btn-action" id="cashbackBtn" onclick="aplicarCashBack()">
+            Aplicar Cash back ($<span id="cashbackBtnValue">28.500</span>)
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 5. MENÚ INFERIOR DE 5 OPCIONES -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <span class="nav-icon">🔥</span>
+        <span>Apuesta ahora</span>
+      </a>
+      <a href="recomen.html" class="nav-item">
+        <span class="nav-icon">✨</span>
+        <span>Lo nuevo</span>
+      </a>
+      <a href="detalle.html" class="nav-item active">
+        <span class="nav-icon">🎫</span>
+        <span>Detalle</span>
+      </a>
+      <a href="detalle.html#glosario" class="nav-item">
+        <span class="nav-icon">📘</span>
+        <span>Guía</span>
+      </a>
+      <a href="recomen.html#perfil" class="nav-item">
+        <span class="nav-icon">👤</span>
+        <span>Perfil</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    // Diccionario didáctico simulado por IA
+    const diccionarioIA = {
+      'cuota': 'Es el número por el cual se multiplica tu dinero si ganas. Si apuestas $10.000 a cuota 2.00, ganas $20.000.',
+      'cash back': 'Es un botón de seguridad que te permite cerrar tu apuesta antes de que acabe el partido y recuperar una parte del premio seguro.',
+      'cashback': 'Es un botón de seguridad que te permite cerrar tu apuesta antes de que acabe el partido y recuperar una parte del premio seguro.',
+      'handicap': 'Es una ventaja o desventaja de goles ficticia que se le da a un equipo antes de empezar para equilibrar la apuesta.',
+      'hándicap': 'Es una ventaja o desventaja de goles ficticia que se le da a un equipo antes de empezar para equilibrar la apuesta.',
+      'combinada': 'Es unir 2 o más apuestas en un mismo boleto. Si aciertas todas, ganas mucho más, pero debes acertar cada una.',
+      'en vivo': 'Significa que el partido se está jugando en este preciso momento y puedes apostar mientras ocurre.'
+    };
+
+    function buscarTerminoIA() {
+      const texto = document.getElementById('glossaryInput').value.trim().toLowerCase();
+      const output = document.getElementById('glossaryOutput');
+
+      if (!texto) {
+        output.innerHTML = `<strong>💡 Significado de "Cuota":</strong> ${diccionarioIA['cuota']}`;
+        return;
+      }
+
+      const claveEncontrada = Object.keys(diccionarioIA).find(k => k.includes(texto) || texto.includes(k));
+
+      if (claveEncontrada) {
+        output.innerHTML = `<strong>💡 Significado de "${claveEncontrada.toUpperCase()}":</strong> ${diccionarioIA[claveEncontrada]}`;
+      } else {
+        output.innerHTML = `<strong>✨ Explicación IA para "${texto}":</strong> Es una condición específica dentro del evento deportivo. Si se cumple al finalizar el tiempo reglamentario, tu pronóstico resulta ganador.`;
+      }
+    }
+
+    // Lógica de selecciones y cálculo de Cash back
+    let selecciones = 1;
+    const montoBase = 20000;
+
+    function cambiarSeleccion(delta) {
+      if (selecciones + delta < 1 || selecciones + delta > 5) return;
+      selecciones += delta;
+
+      const cuota = (2.10 + (selecciones - 1) * 0.45).toFixed(2);
+      const ganancia = Math.round(montoBase * cuota);
+      const cashback = Math.round(ganancia * 0.68);
+
+      document.getElementById('selCount').textContent = selecciones;
+      document.getElementById('totalOdds').textContent = cuota;
+      document.getElementById('potentialWin').textContent = ganancia.toLocaleString('es-CO');
+      document.getElementById('cashbackBtnValue').textContent = cashback.toLocaleString('es-CO');
+      document.getElementById('cashbackAmount').textContent = cashback.toLocaleString('es-CO');
+    }
+
+    function aplicarCashBack() {
+      document.getElementById('cashbackBanner').style.display = 'block';
+      const btn = document.getElementById('cashbackBtn');
+      btn.disabled = true;
+      btn.textContent = 'Cash back Procesado';
+    }
+  </script>
+</body>
+</html>

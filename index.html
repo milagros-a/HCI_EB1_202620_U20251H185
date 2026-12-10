@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BETPLAY ARENA - Apuesta Ahora (Experto)</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="mobile-shell">
+    
+    <!-- 1. BARRA AZUL CON LOGO, CAMPANA Y SELECTOR "VER COMO" -->
+    <header class="top-bar">
+      <div class="top-header-row">
+        <div class="brand-logo">BETPLAY <span>ARENA</span></div>
+        <button class="notif-btn" onclick="alert('🔔 Tienes 2 cuotas mejoradas disponibles hoy.')" aria-label="Notificaciones">
+          🔔 <span class="notif-badge">2</span>
+        </button>
+      </div>
+      <div class="role-switcher">
+        <label>Ver como:</label>
+        <div class="role-links">
+          <a href="index.html" class="active">Experto</a>
+          <a href="detalle.html">Novato</a>
+          <a href="recomen.html">Tecnológico</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      
+      <!-- 2. CAJA "IA - ASISTENTE DE BÚSQUEDA" -->
+      <section class="ai-box">
+        <div class="section-title">
+          <span>Asistente de búsqueda</span>
+          <span class="ai-badge">✨ IA</span>
+        </div>
+        <div class="input-group">
+          <input 
+            type="text" 
+            id="aiSearchInput" 
+            class="input-field" 
+            placeholder="¿Qué buscas? Ej: Real Madrid, cuota > 2.0"
+            onkeydown="if(event.key==='Enter') addSearchFilter()"
+          />
+          <button class="btn-navy" onclick="addSearchFilter()">Filtrar</button>
+        </div>
+        <!-- Filtros activos que se pueden quitar con ✕ -->
+        <div class="chips-container" id="activeFilters">
+          <span class="filter-chip">Cuota Alta <button onclick="removeChip(this)" aria-label="Quitar filtro">✕</button></span>
+          <span class="filter-chip">Hoy <button onclick="removeChip(this)" aria-label="Quitar filtro">✕</button></span>
+        </div>
+      </section>
+
+      <!-- BOTONES DE SECCIÓN -->
+      <section>
+        <div class="category-tabs">
+          <button class="cat-btn active" onclick="filterSport('todos', this)">Todos</button>
+          <button class="cat-btn" onclick="filterSport('futbol', this)">⚽ Fútbol</button>
+          <button class="cat-btn" onclick="filterSport('tenis', this)">🎾 Tenis</button>
+          <button class="cat-btn" onclick="filterSport('basket', this)">🏀 Básquet</button>
+        </div>
+      </section>
+
+      <!-- 3. TARJETAS DE EVENTOS FUTUROS QUE ROTAN SEGÚN LA HORA -->
+      <section>
+        <div class="section-title">
+          <span>Eventos Destacados</span>
+          <span id="clockBadge" style="font-size: 0.85rem; font-weight: 600;">🕒 Cargando hora...</span>
+        </div>
+        <div id="eventsContainer" style="display: flex; flex-direction: column; gap: 14px;">
+          <!-- Se renderiza dinámicamente según hora y sección -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 5. MENÚ INFERIOR DE 5 OPCIONES -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item active">
+        <span class="nav-icon">🔥</span>
+        <span>Apuesta ahora</span>
+      </a>
+      <a href="recomen.html" class="nav-item">
+        <span class="nav-icon">✨</span>
+        <span>Lo nuevo</span>
+      </a>
+      <a href="detalle.html" class="nav-item">
+        <span class="nav-icon">🎫</span>
+        <span>Detalle</span>
+      </a>
+      <a href="detalle.html#glosario" class="nav-item">
+        <span class="nav-icon">📘</span>
+        <span>Guía</span>
+      </a>
+      <a href="recomen.html#perfil" class="nav-item">
+        <span class="nav-icon">👤</span>
+        <span>Perfil</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    // Base de datos de eventos futuros
+    const eventosBase = [
+      { id: 1, deporte: 'futbol', liga: 'Champions League', equipos: 'Real Madrid vs. Bayern Múnich', mercado: 'Gana Local (1)', cuota: '2.15', horaOffset: 1 },
+      { id: 2, deporte: 'tenis', liga: 'ATP Masters', equipos: 'C. Alcaraz vs. J. Sinner', mercado: 'Más de 22.5 Games', cuota: '1.90', horaOffset: 2 },
+      { id: 3, deporte: 'basket', liga: 'NBA', equipos: 'LA Lakers vs. Boston Celtics', mercado: 'Hándicap -3.5 Celtics', cuota: '1.95', horaOffset: 3 },
+      { id: 4, deporte: 'futbol', liga: 'Liga BetPlay', equipos: 'Millonarios vs. Atlético Nacional', mercado: 'Ambos Equipos Anotan', cuota: '2.05', horaOffset: 4 }
+    ];
+
+    let deporteActual = 'todos';
+    let apuestasConfirmadas = {};
+
+    // Rotar eventos según la hora actual del sistema
+    function obtenerEventosRotados() {
+      const ahora = new Date();
+      const horaActual = ahora.getHours();
+      document.getElementById('clockBadge').textContent = `🕒 ${ahora.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`;
+
+      // Rotación dinámica del arreglo según la hora
+      const rotacion = horaActual % eventosBase.length;
+      const rotados = [...eventosBase.slice(rotacion), ...eventosBase.slice(0, rotacion)];
+
+      return rotados.map((ev, idx) => {
+        const horaEvento = (horaActual + idx + 1) % 24;
+        const horaFormateada = `${horaEvento.toString().padStart(2, '0')}:00`;
+        return { ...ev, horaTexto: `Hoy, ${horaFormateada}` };
+      });
+    }
+
+    function renderEventos() {
+      const container = document.getElementById('eventsContainer');
+      const lista = obtenerEventosRotados().filter(ev => deporteActual === 'todos' || ev.deporte === deporteActual);
+
+      if (lista.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:#4B5563;">No hay eventos en esta sección.</p>`;
+        return;
+      }
+
+      container.innerHTML = lista.map(ev => {
+        const yaApostado = apuestasConfirmadas[ev.id];
+        return `
+          <article class="card">
+            <div class="card-header">
+              <span>${ev.liga}</span>
+              <span>⏰ ${ev.horaTexto}</span>
+            </div>
+            <div class="match-teams">${ev.equipos}</div>
+            <div class="odds-box">
+              <span>${ev.mercado}</span>
+              <span>Cuota: ${ev.cuota}</span>
+            </div>
+            <!-- 4. Confirmación de apuesta y desactivación del botón -->
+            <div class="confirmation-banner" id="confirm-${ev.id}" style="display: ${yaApostado ? 'block' : 'none'};">
+              ✅ Confirmación de apuesta registrada (Cuota ${ev.cuota})
+            </div>
+            <button 
+              class="btn-action" 
+              id="btn-${ev.id}" 
+              onclick="confirmarApuesta(${ev.id})"
+              ${yaApostado ? 'disabled' : ''}
+            >
+              ${yaApostado ? 'Apuesta Confirmada' : 'Apostar'}
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function confirmarApuesta(id) {
+      apuestasConfirmadas[id] = true;
+      document.getElementById(`confirm-${id}`).style.display = 'block';
+      const btn = document.getElementById(`btn-${id}`);
+      btn.textContent = 'Apuesta Confirmada';
+      btn.disabled = true;
+    }
+
+    function filterSport(deporte, btnElement) {
+      deporteActual = deporte;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btnElement.classList.add('active');
+      renderEventos();
+    }
+
+    // Simulación IA: convertir texto en etiquetas removibles con ✕
+    function addSearchFilter() {
+      const input = document.getElementById('aiSearchInput');
+      const valor = input.value.trim();
+      if (!valor) return;
+
+      const container = document.getElementById('activeFilters');
+      const chip = document.createElement('span');
+      chip.className = 'filter-chip';
+      chip.innerHTML = `${valor} <button onclick="removeChip(this)" aria-label="Quitar filtro">✕</button>`;
+      container.appendChild(chip);
+
+      // Si el usuario escribe un deporte, filtramos automáticamente
+      const textoLower = valor.toLowerCase();
+      if (textoLower.includes('futbol') || textoLower.includes('fútbol')) {
+        filterSport('futbol', document.querySelectorAll('.cat-btn')[1]);
+      } else if (textoLower.includes('tenis')) {
+        filterSport('tenis', document.querySelectorAll('.cat-btn')[2]);
+      } else if (textoLower.includes('basket') || textoLower.includes('básquet')) {
+        filterSport('basket', document.querySelectorAll('.cat-btn')[3]);
+      }
+
+      input.value = '';
+    }
+
+    function removeChip(btn) {
+      btn.parentElement.remove();
+    }
+
+    // Inicializar
+    renderEventos();
+  </script>
+</body>
+</html>

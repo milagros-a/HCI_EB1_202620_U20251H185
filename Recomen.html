@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BETPLAY ARENA - IA BETPLAY (Tecnológico)</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="mobile-shell">
+    
+    <!-- 1. BARRA AZUL CON SELECTOR "VER COMO" -->
+    <header class="top-bar">
+      <div class="top-header-row">
+        <div class="brand-logo">BETPLAY <span>ARENA</span></div>
+        <span style="font-size: 0.85rem; font-weight: 700;">Analytics Pro</span>
+      </div>
+      <div class="role-switcher">
+        <label>Ver como:</label>
+        <div class="role-links">
+          <a href="index.html">Experto</a>
+          <a href="detalle.html">Novato</a>
+          <a href="recomen.html" class="active">Tecnológico</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content" id="perfil">
+
+      <!-- 2. BARRA DE FILTROS: PRECIO, LIGA, EQUIPO, JUGADOR (CON ✕) -->
+      <section class="ai-box">
+        <div class="section-title">
+          <span>Filtros de Datos</span>
+          <button class="btn-secondary" style="width: auto; padding: 4px 10px; font-size: 0.8rem;" onclick="restaurarFiltros()">Restaurar</button>
+        </div>
+        <div class="chips-container" id="techFilters">
+          <span class="filter-chip">Precio: $10k - $50k <button onclick="this.parentElement.remove()">✕</button></span>
+          <span class="filter-chip">Liga: Premier League <button onclick="this.parentElement.remove()">✕</button></span>
+          <span class="filter-chip">Equipo: Arsenal FC <button onclick="this.parentElement.remove()">✕</button></span>
+          <span class="filter-chip">Jugador: B. Saka <button onclick="this.parentElement.remove()">✕</button></span>
+        </div>
+      </section>
+
+      <!-- 3. "IA BETPLAY": RECOMENDACIÓN ESTADÍSTICA CON % Y BOTÓN "DESCARTAR" -->
+      <section class="card" id="aiRecommendationCard" style="border: 2px solid var(--navy-primary);">
+        <div class="card-header">
+          <span>IA BETPLAY • MODELO PREDICTIVO</span>
+          <span class="ai-badge">✨ IA</span>
+        </div>
+
+        <div class="match-teams">Arsenal FC vs. Manchester City</div>
+        <p style="font-size: 0.92rem; color: var(--text-muted);">
+          Basado en los últimos 15 partidos, xG (goles esperados) y remates al arco de B. Saka:
+        </p>
+
+        <div>
+          <div style="display: flex; justify-content: space-between; font-weight: 800; color: var(--navy-primary);">
+            <span>Probabilidad de acierto (Más de 1.5 goles):</span>
+            <span>84%</span>
+          </div>
+          <div class="stat-bar-bg">
+            <div class="stat-bar-fill" style="width: 84%;"></div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px;">
+          <button class="btn-action" onclick="alert('✅ Recomendación añadida a tu boleto con 84% de probabilidad.')">
+            Apostar (1.85)
+          </button>
+          <button class="btn-secondary" onclick="descartarRecomendacion()">
+            Descartar
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. BOTÓN "COMPARAR" PARA VER DOS EQUIPOS LADO A LADO -->
+      <section class="card">
+        <div class="section-title" style="margin-bottom: 0;">
+          <span>Comparador de Liga</span>
+          <span style="font-size: 0.85rem; color: var(--text-muted);">Premier League</span>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">
+          Analiza rendimiento ofensivo y defensivo frente a frente.
+        </p>
+        <button class="btn-navy" onclick="toggleComparacion()">
+          📊 Comparar equipos lado a lado
+        </button>
+
+        <div id="comparisonBox" style="display: none;">
+          <div class="compare-grid">
+            <div class="compare-col">
+              <h4>Arsenal FC</h4>
+              <div class="compare-stat"><strong>Posesión:</strong> 61%</div>
+              <div class="compare-stat"><strong>Goles/Partido:</strong> 2.3</div>
+              <div class="compare-stat"><strong>xG Esperado:</strong> 2.15</div>
+              <div class="compare-stat"><strong>Forma:</strong> G-G-E-G-G</div>
+            </div>
+            <div class="compare-col">
+              <h4>Man. City</h4>
+              <div class="compare-stat"><strong>Posesión:</strong> 65%</div>
+              <div class="compare-stat"><strong>Goles/Partido:</strong> 2.5</div>
+              <div class="compare-stat"><strong>xG Esperado:</strong> 2.40</div>
+              <div class="compare-stat"><strong>Forma:</strong> G-E-G-G-G</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 5. MENÚ INFERIOR DE 5 OPCIONES -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <span class="nav-icon">🔥</span>
+        <span>Apuesta ahora</span>
+      </a>
+      <a href="recomen.html" class="nav-item active">
+        <span class="nav-icon">✨</span>
+        <span>Lo nuevo</span>
+      </a>
+      <a href="detalle.html" class="nav-item">
+        <span class="nav-icon">🎫</span>
+        <span>Detalle</span>
+      </a>
+      <a href="detalle.html#glosario" class="nav-item">
+        <span class="nav-icon">📘</span>
+        <span>Guía</span>
+      </a>
+      <a href="recomen.html#perfil" class="nav-item">
+        <span class="nav-icon">👤</span>
+        <span>Perfil</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    function descartarRecomendacion() {
+      const card = document.getElementById('aiRecommendationCard');
+      card.innerHTML = `
+        <div style="text-align: center; padding: 12px;">
+          <p style="font-weight: 700; color: var(--navy-primary); margin-bottom: 8px;">
+            ✨ IA BETPLAY: Recomendación descartada.
+          </p>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px;">
+            El algoritmo ajustará tus próximas sugerencias según tus filtros activos.
+          </p>
+          <button class="btn-secondary" onclick="location.reload()">Cargar nueva sugerencia IA</button>
+        </div>
+      `;
+    }
+
+    function toggleComparacion() {
+      const box = document.getElementById('comparisonBox');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function restaurarFiltros() {
+      document.getElementById('techFilters').innerHTML = `
+        <span class="filter-chip">Precio: $10k - $50k <button onclick="this.parentElement.remove()">✕</button></span>
+        <span class="filter-chip">Liga: Premier League <button onclick="this.parentElement.remove()">✕</button></span>
+        <span class="filter-chip">Equipo: Arsenal FC <button onclick="this.parentElement.remove()">✕</button></span>
+        <span class="filter-chip">Jugador: B. Saka <button onclick="this.parentElement.remove()">✕</button></span>
+      `;
+    }
+  </script>
+</body>
+</html>
